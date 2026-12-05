@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: locket-ai-studio
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn webapp:app --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: IMAGE_TTL_SECONDS
+        value: "900"
+      - key: DATA_DIR
+        value: /tmp/locket-generated
+      - key: SITE_PASSWORD
+        sync: false
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-2.5-flare
